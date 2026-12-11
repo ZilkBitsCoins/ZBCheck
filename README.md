@@ -439,15 +439,30 @@ es temporal y cambia en cada publicación.
 
 ### Capturas de reporte remoto en dispositivo moviles.
 
-
 <img width="350" height="720" alt="image" src="https://github.com/user-attachments/assets/347f00af-d7a4-4008-b493-6e500dcbd746" />
 
 <img width="350" height="720" alt="image" src="https://github.com/user-attachments/assets/cf20ff6e-9847-4265-a04e-85f3ceb92d0d" />
+
+
 
 ### Capturas de programa funcionando en Windows 10.
 
 <img width="1080" height="720" alt="image" src="https://github.com/user-attachments/assets/67f351bf-79ef-4162-921a-f7402c199c14" />
 
+
+
+### Captura de reporte generado.
+<img width="1080" height="720" alt="image" src="https://github.com/user-attachments/assets/4fb078a9-de08-4643-98d5-86b367d8d088" />
+
+
+
+### Captura de proceso de compartir.
+<img width="1080" height="720" alt="image" src="https://github.com/user-attachments/assets/538b377e-e076-4bff-aa08-bbeb0c811002" />
+
+
+
+### Captura de link generado para compartir (El enlace se genera con un máximo de uso de 30 minutos)
+<img width="1080" height="720" alt="image" src="https://github.com/user-attachments/assets/719edc7e-d56e-4484-a52a-5e2624099b5f" />
 
 
 
