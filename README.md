@@ -444,6 +444,12 @@ es temporal y cambia en cada publicación.
 
 <img width="350" height="720" alt="image" src="https://github.com/user-attachments/assets/cf20ff6e-9847-4265-a04e-85f3ceb92d0d" />
 
+### Capturas de programa funcionando en Windows 10.
+
+<img width="1080" height="720" alt="image" src="https://github.com/user-attachments/assets/67f351bf-79ef-4162-921a-f7402c199c14" />
+
+
+
 
 ### Privacidad
 
