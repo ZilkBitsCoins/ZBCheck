@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="{{ html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>{{ t('report.document_title', report_id=report.report_id) }}</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #08233d;
+      --navy-2: #0d3559;
+      --blue: #1769aa;
+      --blue-soft: #e9f3fc;
+      --bg: #eef3f8;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --text: #102235;
+      --muted: #5c6f82;
+      --line: #d9e3ee;
+      --ok: #14804a;
+      --ok-bg: #e8f7ef;
+      --warn: #9a6400;
+      --warn-bg: #fff6db;
+      --error: #b42318;
+      --error-bg: #feebea;
+      --info: #475467;
+      --info-bg: #eef2f6;
+      --shadow: 0 12px 30px rgba(9, 35, 61, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 100% 0, rgba(23, 105, 170, .14), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    a { color: var(--blue); }
+    .page { width: min(1180px, calc(100% - 32px)); margin: 28px auto 48px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 28px 30px;
+      color: #fff;
+      background: linear-gradient(130deg, var(--navy) 0%, var(--navy-2) 58%, #1769aa 100%);
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 50%;
+      right: -95px;
+      top: -135px;
+      box-shadow: 0 0 0 48px rgba(255,255,255,.035), 0 0 0 96px rgba(255,255,255,.025);
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+      color: var(--navy);
+      background: linear-gradient(145deg, #ffffff, #c9e5ff);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+    }
+    .brand-name { font-size: 22px; font-weight: 750; letter-spacing: -.02em; }
+    .brand-sub { color: rgba(255,255,255,.7); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .hero h1 { margin: 24px 0 5px; font-size: clamp(25px, 4vw, 36px); line-height: 1.2; letter-spacing: -.025em; }
+    .hero p { margin: 0; max-width: 700px; color: rgba(255,255,255,.78); }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px 20px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.16);
+      color: rgba(255,255,255,.8);
+      font-size: 13px;
+    }
+    .hero-meta strong { color: #fff; font-weight: 600; }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .02em;
+    }
+    .hero .status-chip { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+    .status-ok { color: var(--ok); background: var(--ok-bg); }
+    .status-warning { color: var(--warn); background: var(--warn-bg); }
+    .status-error { color: var(--error); background: var(--error-bg); }
+    .status-info { color: var(--info); background: var(--info-bg); }
+    .summary-grid { display: grid; grid-template-columns: 1.25fr repeat(4, 1fr); gap: 14px; margin: 18px 0 28px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 5px 18px rgba(9, 35, 61, .045);
+    }
+    .summary-main { padding: 18px 20px; display: flex; gap: 14px; align-items: center; }
+    .summary-icon {
+      width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center;
+      background: var(--blue-soft); color: var(--blue); flex: none;
+    }
+    .summary-icon svg { width: 23px; height: 23px; }
+    .summary-main h2 { margin: 0; font-size: 16px; }
+    .summary-main p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .metric { padding: 16px 18px; }
+    .metric-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; }
+    .metric-value { margin-top: 5px; font-size: 24px; line-height: 1.15; font-weight: 750; letter-spacing: -.03em; }
+    .metric-value.ok { color: var(--ok); }
+    .metric-value.warn { color: var(--warn); }
+    .metric-value.error { color: var(--error); }
+    .section { margin: 18px 0; padding: 22px 24px; }
+    .section-head { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+    .section-icon {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--blue-soft); color: var(--blue);
+      display: grid; place-items: center; flex: none;
+    }
+    .section-icon svg { width: 18px; height: 18px; }
+    .section h2 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+    .section .hint { margin: -10px 0 18px; color: var(--muted); font-size: 13px; }
+    .details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+    .field { display: grid; grid-template-columns: minmax(125px, .7fr) minmax(0, 1.3fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .field:last-child { border-bottom: 0; }
+    .field dt { color: var(--muted); font-size: 13px; }
+    .field dd { margin: 0; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 590px; }
+    th {
+      padding: 10px 12px; text-align: left; font-size: 11px; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--muted); background: var(--surface-2); border-bottom: 1px solid var(--line);
+    }
+    td { padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 13px; vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+    .state { display: inline-flex; align-items: center; gap: 6px; font-weight: 650; font-size: 12px; }
+    .state-ok { color: var(--ok); }
+    .state-warning { color: var(--warn); }
+    .state-error { color: var(--error); }
+    .state-muted { color: var(--muted); }
+    .check-list { display: grid; gap: 10px; }
+    .check {
+      display: grid;
+      grid-template-columns: 10px minmax(0, 1fr);
+      gap: 13px;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface-2);
+    }
+    .check .bar { border-radius: 999px; background: var(--info); }
+    .check.ok .bar { background: var(--ok); }
+    .check.warning .bar { background: var(--warn); }
+    .check.error .bar { background: var(--error); }
+    .check-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .check-head strong { font-size: 13.5px; }
+    .check p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .check .recommendation { margin-top: 7px; color: var(--text); font-size: 12.5px; }
+    .badge {
+      display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 10.5px;
+      font-weight: 750; letter-spacing: .035em; text-transform: uppercase;
+    }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.warning { color: var(--warn); background: var(--warn-bg); }
+    .badge.error { color: var(--error); background: var(--error-bg); }
+    .badge.info { color: var(--info); background: var(--info-bg); }
+    .list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+    .list li { padding: 11px 13px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; font-size: 13px; }
+    .empty { padding: 13px; border-radius: 10px; color: var(--muted); background: var(--surface-2); font-size: 13px; }
+    .privacy {
+      display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 12px;
+      background: var(--blue-soft); color: #174a73; font-size: 12.5px;
+    }
+    .privacy svg { width: 18px; height: 18px; flex: none; margin-top: 1px; }
+    .footer { margin-top: 24px; padding: 18px 4px; color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .print-note { color: var(--muted); font-size: 12px; }
+    @media (max-width: 900px) {
+      .summary-grid { grid-template-columns: repeat(2, 1fr); }
+      .summary-main { grid-column: 1 / -1; }
+      .details { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .page { width: min(100% - 18px, 1180px); margin-top: 10px; }
+      .hero { border-radius: 16px; padding: 22px 20px; }
+      .section { padding: 18px 16px; border-radius: 14px; }
+      .summary-grid { gap: 9px; }
+      .metric { padding: 13px; }
+      .metric-value { font-size: 20px; }
+      .field { grid-template-columns: 1fr; gap: 3px; }
+      .hero-meta { display: grid; gap: 5px; }
+    }
+    @media print {
+      :root { --bg: #fff; --shadow: none; }
+      @page { size: A4; margin: 13mm; }
+      body { background: #fff; font-size: 11pt; }
+      .page { width: 100%; margin: 0; }
+      .hero { background: var(--navy) !important; border-radius: 10px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .card, .section { box-shadow: none; break-inside: avoid; }
+      .section { page-break-inside: avoid; }
+      .print-note { display: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">MF</div>
+      <div>
+        <div class="brand-name">ZBCheck</div>
+        <div class="brand-sub">{{ t('report.brand_subtitle') }}</div>
+      </div>
+    </div>
+    <h1>{{ t('report.title') }}</h1>
+    <p>{{ t('report.subtitle') }}</p>
+    <div class="hero-meta">
+      <span><strong>{{ t('report.report_id') }}:</strong> {{ report.report_id }}</span>
+      <span><strong>{{ t('report.generated_at') }}:</strong> {{ report.generated_at|datetime }}</span>
+      <span><strong>{{ t('report.version') }}:</strong> {{ report.app_version }}</span>
+      <span class="status-chip status-{{ report.summary.status }}"><span class="dot"></span>{{ report.summary.status_label }}</span>
+    </div>
+  </header>
+
+  <section class="summary-grid" aria-label="{{ t('report.summary') }}">
+    <div class="card summary-main">
+      <div class="summary-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+      </div>
+      <div>
+        <h2>{{ t('report.summary') }}</h2>
+        <p>{{ report.summary.headline }}</p>
+      </div>
+    </div>
+    <div class="card metric">
+      <div class="metric-label">{{ t('report.metric.checks') }}</div>
+      <div class="metric-value">{{ report.summary.total_checks }}</div>
+    </div>
+    <div class="card metric">
+      <div class="metric-label">{{ t('report.metric.ok') }}</div>
+      <div class="metric-value ok">{{ report.summary.ok }}</div>
+    </div>
+    <div class="card metric">
+      <div class="metric-label">{{ t('report.metric.warnings') }}</div>
+      <div class="metric-value warn">{{ report.summary.warnings }}</div>
+    </div>
+    <div class="card metric">
+      <div class="metric-label">{{ t('report.metric.errors') }}</div>
+      <div class="metric-value error">{{ report.summary.errors }}</div>
+    </div>
+  </section>
+
+  <section class="card section" id="windows">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5.5 10 4v7H3zM12 3.8 21 2v9h-9zM3 13h7v7l-7-1.5zM12 13h9v9l-9-1.5z"/></svg></div>
+      <h2>{{ t('report.section.windows') }}</h2>
+    </div>
+    {% if report.windows.available %}
+    <dl class="details">
+      <div class="field"><dt>{{ t('report.windows.edition') }}</dt><dd>{{ report.windows.edition or report.windows.product_name or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.version') }}</dt><dd>{{ report.windows.display_version or report.windows.version or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.build') }}</dt><dd>{{ report.windows.full_build or report.windows.build or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.architecture') }}</dt><dd>{{ report.windows.architecture or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.install_date') }}</dt><dd>{{ report.windows.install_date|datetime }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.activation') }}</dt><dd>{{ activation_label(report.windows.activation.status) }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.license') }}</dt><dd>{{ report.windows.activation.license_name or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.windows.last_update') }}</dt><dd>{{ report.windows.last_update.id or t('report.not_available') }}{% if report.windows.last_update.installed_on %} · {{ report.windows.last_update.installed_on|datetime }}{% endif %}</dd></div>
+    </dl>
+    {% else %}
+    <div class="empty">{{ t('report.windows.unavailable') }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card section" id="office">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6M8 14h8M8 17h5"/></svg></div>
+      <h2>{{ t('report.section.office') }}</h2>
+    </div>
+    {% if report.office.available %}
+    <dl class="details">
+      <div class="field"><dt>{{ t('report.office.products') }}</dt><dd>{% if report.office.products %}{{ report.office.products|join(', ') }}{% else %}{{ t('report.not_available') }}{% endif %}</dd></div>
+      <div class="field"><dt>{{ t('report.office.version') }}</dt><dd>{{ report.office.version or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.office.architecture') }}</dt><dd>{{ report.office.architecture or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.office.channel') }}</dt><dd>{{ report.office.update_channel or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.office.licensing') }}</dt><dd>{{ activation_label(report.office.licensing_status) }}</dd></div>
+      <div class="field"><dt>{{ t('report.office.source') }}</dt><dd>{{ report.office.source or t('report.not_available') }}</dd></div>
+    </dl>
+    {% else %}
+    <div class="empty">{{ t('report.office.not_found') }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card section" id="hardware">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+      <h2>{{ t('report.section.hardware') }}</h2>
+    </div>
+    {% if report.hardware.available %}
+    <dl class="details">
+      <div class="field"><dt>{{ t('report.hardware.cpu') }}</dt><dd>{{ report.hardware.cpu.name or t('report.not_available') }}</dd></div>
+      <div class="field"><dt>{{ t('report.hardware.cores') }}</dt><dd>{% if report.hardware.cpu.cores is not none %}{{ report.hardware.cpu.cores }} / {{ report.hardware.cpu.logical_processors }}{% else %}{{ t('report.not_available') }}{% endif %}</dd></div>
+      <div class="field"><dt>{{ t('report.hardware.memory') }}</dt><dd>{{ report.hardware.memory.total_bytes|bytes }}</dd></div>
+      <div class="field"><dt>{{ t('report.hardware.system') }}</dt><dd>{{ report.hardware.system.manufacturer or '' }} {{ report.hardware.system.model or t('report.not_available') }}</dd></div>
+      {% if report.hardware.gpus %}
+      <div class="field"><dt>{{ t('report.hardware.gpu') }}</dt><dd>{{ report.hardware.gpus|map(attribute='name')|join(', ') }}</dd></div>
+      {% endif %}
+    </dl>
+    {% if report.hardware.disks %}
+    <div class="table-wrap" style="margin-top:16px">
+      <table>
+        <thead><tr><th>{{ t('report.hardware.drive') }}</th><th>{{ t('report.hardware.filesystem') }}</th><th>{{ t('report.hardware.capacity') }}</th><th>{{ t('report.hardware.free') }}</th><th>{{ t('report.hardware.used') }}</th></tr></thead>
+        <tbody>
+          {% for disk in report.hardware.disks %}
+          <tr>
+            <td><strong>{{ disk.drive or '—' }}</strong>{% if disk.label %} · {{ disk.label }}{% endif %}</td>
+            <td>{{ disk.filesystem or '—' }}</td>
+            <td>{{ disk.total_bytes|bytes }}</td>
+            <td>{{ disk.free_bytes|bytes }}</td>
+            <td>{{ disk.used_percent if disk.used_percent is not none else '—' }}{% if disk.used_percent is not none %}%{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+    {% else %}
+    <div class="empty">{{ t('report.hardware.unavailable') }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card section" id="services">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+      <h2>{{ t('report.section.services') }}</h2>
+    </div>
+    {% if report.services %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>{{ t('report.services.name') }}</th><th>{{ t('report.services.status') }}</th><th>{{ t('report.services.start_mode') }}</th></tr></thead>
+        <tbody>
+          {% for service in report.services %}
+          <tr>
+            <td><strong>{{ service.name }}</strong><br><span class="print-note">{{ service.display_name or '' }}</span></td>
+            <td><span class="state {{ service_class(service.status) }}"><span class="dot"></span>{{ service.status or t('report.not_available') }}</span></td>
+            <td>{{ service.start_mode or t('report.not_available') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty">{{ t('report.services.unavailable') }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card section" id="diagnostics">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></svg></div>
+      <h2>{{ t('report.section.diagnostics') }}</h2>
+    </div>
+    {% if report.diagnostics.checks %}
+    <div class="check-list">
+      {% for check in report.diagnostics.checks %}
+      <article class="check {{ check.level }}">
+        <div class="bar"></div>
+        <div>
+          <div class="check-head"><strong>{{ check.title }}</strong><span class="badge {{ check.level }}">{{ status_label(check.level) }}</span></div>
+          <p>{{ check.message }}</p>
+          {% if check.recommendation %}<div class="recommendation"><strong>{{ t('report.recommendation') }}:</strong> {{ check.recommendation }}</div>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">{{ t('report.diagnostics.unavailable') }}</div>
+    {% endif %}
+  </section>
+
+  <section class="card section" id="warnings">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div>
+      <h2>{{ t('report.section.warnings') }}</h2>
+    </div>
+    {% if report.diagnostics.warnings %}
+    <ul class="list">{% for item in report.diagnostics.warnings %}<li><strong>{{ item.title }}</strong> — {{ item.message }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty">{{ t('report.no_warnings') }}</div>{% endif %}
+  </section>
+
+  <section class="card section" id="errors">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></div>
+      <h2>{{ t('report.section.errors') }}</h2>
+    </div>
+    {% if report.diagnostics.errors %}
+    <ul class="list">{% for item in report.diagnostics.errors %}<li><strong>{{ item.title }}</strong> — {{ item.message }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty">{{ t('report.no_errors') }}</div>{% endif %}
+  </section>
+
+  <section class="card section" id="recommendations">
+    <div class="section-head">
+      <div class="section-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V18h6v-1.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></div>
+      <h2>{{ t('report.section.recommendations') }}</h2>
+    </div>
+    {% if report.recommendations %}
+    <ul class="list">{% for item in report.recommendations %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% else %}<div class="empty">{{ t('report.no_recommendations') }}</div>{% endif %}
+  </section>
+
+  <section class="card section" id="privacy">
+    <div class="privacy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div>
+        <strong>{{ t('report.privacy_title') }}</strong><br>
+        {{ report.privacy.note }}
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>ZBCheck {{ report.app_version }}</strong> · {{ t('report.footer_generated') }}<br>
+      {{ t('report.footer_disclaimer') }}
+    </div>
+    <div class="print-note">{{ t('report.print_note') }}</div>
+  </footer>
+</main>
+</body>
+</html>

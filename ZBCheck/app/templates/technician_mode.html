@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ t('tech.title') }} · ZBCheck{% endblock %}
+{% block page_id %}technician{% endblock %}
+{% block eyebrow %}{{ t('nav.technician') }}{% endblock %}
+{% block page_heading %}{{ t('tech.title') }}{% endblock %}
+
+{% block content %}
+<section class="page-intro tech-intro">
+  <div>
+    <span class="hero-kicker">{{ t('tech.kicker') }}</span>
+    <h2>{{ t('tech.subtitle') }}</h2>
+    <p>{{ t('tech.description') }}</p>
+  </div>
+  <div class="tech-toolbar">
+    <button class="button button-secondary" type="button" data-refresh-diagnostics>{{ icon('refresh', 17) }} {{ t('tech.refresh') }}</button>
+    <button class="button button-primary" type="button" data-generate-report>{{ icon('file-text', 17) }} {{ t('tech.generate_report') }}</button>
+    <button class="button button-secondary" type="button" data-open-share>{{ icon('share', 17) }} {{ t('tech.share_report') }}</button>
+  </div>
+</section>
+
+<div class="tech-workspace">
+  <nav class="tech-nav" aria-label="{{ t('tech.nav_label') }}">
+    <button type="button" class="tech-nav-item active" data-tech-target="overview">{{ icon('gauge', 18) }}<span>{{ t('tech.nav.overview') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="windows">{{ icon('windows', 18) }}<span>{{ t('tech.nav.windows') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="office">{{ icon('package', 18) }}<span>{{ t('tech.nav.office') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="hardware">{{ icon('cpu', 18) }}<span>{{ t('tech.nav.hardware') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="services">{{ icon('server', 18) }}<span>{{ t('tech.nav.services') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="diagnostics">{{ icon('activity', 18) }}<span>{{ t('tech.nav.diagnostics') }}</span></button>
+    <button type="button" class="tech-nav-item" data-tech-target="tools">{{ icon('wrench', 18) }}<span>{{ t('tech.nav.tools') }}</span></button>
+    <div class="tech-nav-foot">
+      <span>{{ icon('lock', 15) }} {{ t('tech.readonly') }}</span>
+      <small id="tech-collected-at">—</small>
+    </div>
+  </nav>
+
+  <div class="tech-main">
+    <div class="tech-loading" id="tech-loading">
+      <span class="spinner"></span>
+      <div>
+        <strong>{{ t('tech.collecting') }}</strong>
+        <p>{{ t('tech.collecting_hint') }}</p>
+      </div>
+    </div>
+    <div class="callout callout-error" id="tech-error" hidden>
+      {{ icon('x-circle', 19) }}
+      <div><strong>{{ t('tech.load_error') }}</strong><p id="tech-error-text">—</p></div>
+    </div>
+
+    <section class="tech-section" data-tech-section="overview">
+      <div class="section-heading compact">
+        <div><span class="eyebrow">{{ t('tech.nav.overview') }}</span><h2>{{ t('tech.overview_title') }}</h2></div>
+        <span class="badge" id="tech-overall-status">—</span>
+      </div>
+      <div class="mini-stat-grid">
+        <article class="mini-stat"><span>{{ t('tech.total_checks') }}</span><strong id="tech-total-checks">—</strong></article>
+        <article class="mini-stat"><span>{{ t('status.ok') }}</span><strong class="text-ok" id="tech-ok-checks">—</strong></article>
+        <article class="mini-stat"><span>{{ t('status.warning') }}</span><strong class="text-warning" id="tech-warning-checks">—</strong></article>
+        <article class="mini-stat"><span>{{ t('status.error') }}</span><strong class="text-error" id="tech-error-checks">—</strong></article>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">{{ icon('activity', 19) }}<h2>{{ t('tech.diagnostic_summary') }}</h2></div></div>
+        <div class="card-body"><div class="check-list" id="tech-overview-checks"><div class="loading-inline"><span class="spinner"></span>{{ t('common.loading') }}</div></div></div>
+      </div>
+      <div class="two-column">
+        <div class="card">
+          <div class="card-head"><div class="card-title">{{ icon('monitor', 19) }}<h2>{{ t('report.section.windows') }}</h2></div></div>
+          <div class="card-body" id="tech-overview-windows"><span class="muted">—</span></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">{{ icon('cpu', 19) }}<h2>{{ t('report.section.hardware') }}</h2></div></div>
+          <div class="card-body" id="tech-overview-hardware"><span class="muted">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-section" data-tech-section="windows" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.windows') }}</span><h2>{{ t('tech.windows_title') }}</h2></div></div>
+      <div class="card"><div class="card-body">
+        <dl class="details-list">
+          <div><dt>{{ t('report.windows.edition') }}</dt><dd id="tech-win-edition">—</dd></div>
+          <div><dt>{{ t('report.windows.version') }}</dt><dd id="tech-win-version">—</dd></div>
+          <div><dt>{{ t('report.windows.build') }}</dt><dd id="tech-win-build">—</dd></div>
+          <div><dt>{{ t('report.windows.architecture') }}</dt><dd id="tech-win-arch">—</dd></div>
+          <div><dt>{{ t('report.windows.install_date') }}</dt><dd id="tech-win-install">—</dd></div>
+          <div><dt>{{ t('report.windows.activation') }}</dt><dd id="tech-win-activation">—</dd></div>
+          <div><dt>{{ t('report.windows.license') }}</dt><dd id="tech-win-license">—</dd></div>
+          <div><dt>{{ t('report.windows.last_update') }}</dt><dd id="tech-win-update">—</dd></div>
+          <div><dt>{{ t('tech.ps_engine') }}</dt><dd id="tech-ps-engine">—</dd></div>
+        </dl>
+        <div class="callout callout-info callout-spaced">{{ icon('info', 18) }}<div><strong>{{ t('tech.activation_note_title') }}</strong><p>{{ t('tech.activation_note') }}</p></div></div>
+      </div></div>
+    </section>
+
+    <section class="tech-section" data-tech-section="office" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.office') }}</span><h2>{{ t('tech.office_title') }}</h2></div></div>
+      <div class="card"><div class="card-body">
+        <dl class="details-list">
+          <div><dt>{{ t('report.office.products') }}</dt><dd id="tech-office-products">—</dd></div>
+          <div><dt>{{ t('report.office.version') }}</dt><dd id="tech-office-version">—</dd></div>
+          <div><dt>{{ t('report.office.architecture') }}</dt><dd id="tech-office-arch">—</dd></div>
+          <div><dt>{{ t('report.office.channel') }}</dt><dd id="tech-office-channel">—</dd></div>
+          <div><dt>{{ t('report.office.licensing') }}</dt><dd id="tech-office-license">—</dd></div>
+          <div><dt>{{ t('report.office.source') }}</dt><dd id="tech-office-source">—</dd></div>
+        </dl>
+        <div class="table-wrap"><table><thead><tr><th>{{ t('tech.office.license_name') }}</th><th>{{ t('tech.office.license_status') }}</th><th>{{ t('tech.office.license_description') }}</th></tr></thead><tbody id="tech-office-licenses"></tbody></table></div>
+      </div></div>
+    </section>
+
+    <section class="tech-section" data-tech-section="hardware" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.hardware') }}</span><h2>{{ t('tech.hardware_title') }}</h2></div></div>
+      <div class="card"><div class="card-body">
+        <dl class="details-list">
+          <div><dt>{{ t('report.hardware.cpu') }}</dt><dd id="tech-hw-cpu">—</dd></div>
+          <div><dt>{{ t('report.hardware.cores') }}</dt><dd id="tech-hw-cores">—</dd></div>
+          <div><dt>{{ t('report.hardware.memory') }}</dt><dd id="tech-hw-memory">—</dd></div>
+          <div><dt>{{ t('report.hardware.system') }}</dt><dd id="tech-hw-system">—</dd></div>
+          <div><dt>{{ t('report.hardware.gpu') }}</dt><dd id="tech-hw-gpu">—</dd></div>
+        </dl>
+        <div class="table-wrap"><table><thead><tr><th>{{ t('report.hardware.drive') }}</th><th>{{ t('report.hardware.filesystem') }}</th><th>{{ t('report.hardware.capacity') }}</th><th>{{ t('report.hardware.free') }}</th><th>{{ t('report.hardware.used') }}</th></tr></thead><tbody id="tech-hw-disks"></tbody></table></div>
+      </div></div>
+    </section>
+
+    <section class="tech-section" data-tech-section="services" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.services') }}</span><h2>{{ t('tech.services_title') }}</h2></div></div>
+      <div class="card"><div class="table-wrap"><table><thead><tr><th>{{ t('report.services.name') }}</th><th>{{ t('report.services.status') }}</th><th>{{ t('report.services.start_mode') }}</th></tr></thead><tbody id="tech-services"></tbody></table></div></div>
+    </section>
+
+    <section class="tech-section" data-tech-section="diagnostics" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.diagnostics') }}</span><h2>{{ t('tech.diagnostics_title') }}</h2></div></div>
+      <div class="card"><div class="card-body"><div class="check-list" id="tech-checks"></div></div></div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">{{ icon('alert', 19) }}<h2>{{ t('tech.event_errors_title') }}</h2></div></div>
+        <div class="card-body"><div class="event-list" id="tech-event-errors"></div></div>
+      </div>
+    </section>
+
+    <section class="tech-section" data-tech-section="tools" hidden>
+      <div class="section-heading compact"><div><span class="eyebrow">{{ t('tech.nav.tools') }}</span><h2>{{ t('tech.tools_title') }}</h2></div></div>
+      <div class="tool-grid">
+        <button class="tool-action" type="button" data-generate-report><span>{{ icon('file-text', 23) }}</span><strong>{{ t('tech.generate_report') }}</strong><small>{{ t('tech.tool_report_hint') }}</small></button>
+        <button class="tool-action" type="button" data-open-share><span>{{ icon('share', 23) }}</span><strong>{{ t('tech.share_report') }}</strong><small>{{ t('tech.tool_share_hint') }}</small></button>
+        <button class="tool-action" type="button" data-export-json><span>{{ icon('download', 23) }}</span><strong>{{ t('tech.export_json') }}</strong><small>{{ t('tech.tool_export_hint') }}</small></button>
+        <button class="tool-action" type="button" data-view-logs><span>{{ icon('terminal', 23) }}</span><strong>{{ t('tech.view_logs') }}</strong><small>{{ t('tech.tool_logs_hint') }}</small></button>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">{{ icon('folder', 19) }}<h2>{{ t('tech.reports_title') }}</h2></div></div>
+        <div class="card-body"><div id="tech-reports-list"><p class="muted">{{ t('common.loading') }}</p></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal" id="logs-modal" hidden>
+  <div class="modal-backdrop" data-logs-close></div>
+  <section class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="logs-title">
+    <header class="modal-header">
+      <div class="modal-title-wrap"><div class="modal-icon">{{ icon('terminal', 22) }}</div><div><h2 id="logs-title">{{ t('tech.logs_title') }}</h2><p>{{ t('tech.logs_subtitle') }}</p></div></div>
+      <button class="icon-button" type="button" data-logs-close aria-label="{{ t('common.close') }}">{{ icon('close') }}</button>
+    </header>
+    <div class="modal-body"><pre class="log-view" id="logs-content">{{ t('common.loading') }}</pre></div>
+    <footer class="modal-footer"><button class="button button-ghost" type="button" data-logs-close>{{ t('common.close') }}</button></footer>
+  </section>
+</div>
+{% endblock %}

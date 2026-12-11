@@ -1,0 +1,11 @@
+{% macro icon(name, size=20, class_name='') -%}
+<svg class="icon {{ class_name }}" width="{{ size }}" height="{{ size }}" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-{{ name }}"></use></svg>
+{%- endmacro %}
+
+{% macro status_badge(level, label) -%}
+<span class="badge badge-{{ level }}"><span class="status-dot"></span>{{ label }}</span>
+{%- endmacro %}
+
+{% macro empty_value(value) -%}
+{% if value is none or value == '' %}<span class="muted">—</span>{% else %}{{ value }}{% endif %}
+{%- endmacro %}

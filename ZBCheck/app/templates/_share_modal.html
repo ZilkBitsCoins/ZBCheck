@@ -1,0 +1,121 @@
+{% from "_macros.html" import icon %}
+<div class="modal" id="share-modal" hidden>
+  <div class="modal-backdrop" data-share-close></div>
+  <section class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+    <header class="modal-header">
+      <div class="modal-title-wrap">
+        <div class="modal-icon">{{ icon('share', 22) }}</div>
+        <div>
+          <h2 id="share-modal-title">{{ t('share.modal_title') }}</h2>
+          <p>{{ t('share.modal_subtitle') }}</p>
+        </div>
+      </div>
+      <button class="icon-button" type="button" data-share-close aria-label="{{ t('common.close') }}">{{ icon('close') }}</button>
+    </header>
+
+    <div class="modal-body">
+      <div class="share-step" id="share-summary-loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong id="share-loading-title">{{ t('share.preparing_report') }}</strong>
+          <p>{{ t('share.preparing_report_hint') }}</p>
+        </div>
+      </div>
+
+      <div id="share-confirm" hidden>
+        <div class="share-report">
+          <div class="share-report-head">
+            <div>
+              <span class="eyebrow">{{ t('share.report_id') }}</span>
+              <strong id="share-report-id">—</strong>
+            </div>
+            <span class="badge" id="share-report-status">—</span>
+          </div>
+          <dl class="share-summary-grid">
+            <div><dt>{{ t('report.section.windows') }}</dt><dd id="share-summary-windows">—</dd></div>
+            <div><dt>{{ t('report.section.office') }}</dt><dd id="share-summary-office">—</dd></div>
+            <div><dt>{{ t('report.section.hardware') }}</dt><dd id="share-summary-hardware">—</dd></div>
+            <div><dt>{{ t('share.checks_label') }}</dt><dd id="share-summary-checks">—</dd></div>
+          </dl>
+        </div>
+        <div class="callout callout-info">
+          {{ icon('info', 18) }}
+          <div>
+            <strong>{{ t('share.confirm_title') }}</strong>
+            <p>{{ t('share.confirm_text') }}</p>
+          </div>
+        </div>
+        <div class="share-data-list">
+          <span class="data-chip">{{ t('share.data_windows') }}</span>
+          <span class="data-chip">{{ t('share.data_office') }}</span>
+          <span class="data-chip">{{ t('share.data_hardware') }}</span>
+          <span class="data-chip">{{ t('share.data_services') }}</span>
+          <span class="data-chip">{{ t('share.data_diagnostics') }}</span>
+          <span class="data-chip data-chip-muted">{{ t('share.data_not') }}</span>
+        </div>
+        <div class="callout callout-warning">
+          {{ icon('timer', 18) }}
+          <div>
+            <strong>{{ t('share.duration_title') }}</strong>
+            <p>{{ t('share.duration_note', minutes=share_duration_minutes) }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="share-progress" class="share-progress" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <div>
+          <strong id="share-progress-text">{{ t('share.preparing_report') }}</strong>
+          <p>{{ t('share.progress_hint') }}</p>
+        </div>
+      </div>
+
+      <div id="share-active" hidden>
+        <div class="callout callout-success">
+          {{ icon('check-circle', 18) }}
+          <div>
+            <strong>{{ t('share.active_title') }}</strong>
+            <p>{{ t('share.active_text') }}</p>
+          </div>
+        </div>
+        <label class="field-label" for="share-url">{{ t('share.link_label') }}</label>
+        <div class="copy-field">
+          <input id="share-url" type="text" readonly value="">
+          <button class="button button-secondary" type="button" id="share-copy-btn">{{ icon('copy', 17) }} {{ t('common.copy') }}</button>
+        </div>
+        <div class="share-link-actions">
+          <a class="button button-secondary" id="share-open-link" href="#" target="_blank" rel="noopener noreferrer">{{ icon('external', 17) }} {{ t('common.open') }}</a>
+          <a class="button button-whatsapp" id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer">{{ icon('message', 17) }} {{ t('share.whatsapp') }}</a>
+        </div>
+        <div class="countdown-row">
+          {{ icon('timer', 18) }}
+          <span>{{ t('share.remaining') }}: <strong id="share-countdown">—</strong></span>
+        </div>
+        <p class="muted small">{{ t('share.close_tab_note') }}</p>
+      </div>
+
+      <div id="share-error" class="callout callout-error" hidden>
+        {{ icon('x-circle', 19) }}
+        <div>
+          <strong>{{ t('share.error_title') }}</strong>
+          <p id="share-error-text">—</p>
+        </div>
+      </div>
+
+      <div id="share-stopped" class="share-stopped" hidden>
+        {{ icon('stop', 24) }}
+        <div>
+          <strong>{{ t('share.stopped_title') }}</strong>
+          <p id="share-stopped-text">{{ t('share.stopped_text') }}</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="button button-ghost" type="button" data-share-close id="share-close-btn">{{ t('common.close') }}</button>
+      <button class="button button-primary" type="button" id="share-start-btn" hidden>{{ icon('share', 18) }} {{ t('share.start') }}</button>
+      <button class="button button-ghost" type="button" id="share-retry-btn" hidden>{{ icon('refresh', 17) }} {{ t('common.retry') }}</button>
+      <button class="button button-danger" type="button" id="share-stop-btn" hidden>{{ icon('stop', 17) }} {{ t('share.stop') }}</button>
+    </footer>
+  </section>
+</div>

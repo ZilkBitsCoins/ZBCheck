@@ -1,0 +1,193 @@
+{% from "_macros.html" import icon, status_badge %}
+<!doctype html>
+<html lang="{{ lang }}" data-theme="{{ app_theme|default('dark') }}" data-default-theme="{{ app_theme|default('dark') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="theme-color" content="#07111f">
+  <meta name="application-name" content="ZBCheck">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ZBCheck">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>{% block title %}ZBCheck{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('main.web_manifest') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/theme-init.js') }}"></script>
+</head>
+<body data-page="{% block page_id %}{% endblock %}" data-locale="{{ lang }}">
+  {% include "_icons.html" %}
+  <div class="app-shell">
+    <button class="sidebar-overlay" type="button" data-sidebar-close aria-label="{{ t('nav.close') }}"></button>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="{{ url_for('main.index') }}" aria-label="ZBCheck">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="" width="42" height="42">
+        <span class="brand-copy">
+          <strong>ZBCheck</strong>
+          <small>{{ t('app.tagline') }}</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="{{ t('nav.main') }}">
+        <span class="nav-label">{{ t('nav.workspace') }}</span>
+        <a class="nav-item {% if active_page == 'dashboard' %}active{% endif %}" href="{{ url_for('main.index') }}">
+          {{ icon('dashboard') }}<span>{{ t('nav.dashboard') }}</span>
+        </a>
+        <a class="nav-item {% if active_page == 'user' %}active{% endif %}" href="{{ url_for('main.user_mode') }}">
+          {{ icon('user') }}<span>{{ t('nav.user') }}</span>
+        </a>
+        <a class="nav-item {% if active_page == 'technician' %}active{% endif %}" href="{{ url_for('main.technician_mode') }}">
+          {{ icon('wrench') }}<span>{{ t('nav.technician') }}</span>
+        </a>
+        <span class="nav-label">{{ t('nav.system') }}</span>
+        <a class="nav-item {% if active_page == 'settings' %}active{% endif %}" href="{{ url_for('settings_page.settings') }}">
+          {{ icon('settings') }}<span>{{ t('nav.settings') }}</span>
+        </a>
+      </nav>
+
+      <div class="side-status">
+        <div class="side-status-head">
+          <span class="status-dot status-dot-online" data-server-dot></span>
+          <span data-server-label>{{ t('header.server_checking') }}</span>
+        </div>
+        <div class="side-status-meta">
+          <span>{{ t('app.version') }} {{ app_version }}</span>
+          <span class="severity severity-info">{{ t('app.read_only') }}</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button menu-button" type="button" data-sidebar-toggle aria-label="{{ t('nav.menu') }}">
+            {{ icon('menu') }}
+          </button>
+          <div>
+            <span class="eyebrow">{% block eyebrow %}{{ t('app.tagline') }}{% endblock %}</span>
+            <h1 class="page-heading">{% block page_heading %}ZBCheck{% endblock %}</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="server-pill" data-server-pill>
+            <span class="status-dot status-dot-online"></span>
+            <span data-server-label>{{ t('header.server_checking') }}</span>
+          </span>
+          <label class="select-control" title="{{ t('header.language') }}">
+            {{ icon('globe', 17) }}
+            <span class="sr-only">{{ t('header.language') }}</span>
+            <select data-language-select aria-label="{{ t('header.language') }}">
+              {% for language in available_languages %}
+              <option value="{{ language }}" {% if language == lang %}selected{% endif %}>{{ language_names[language] }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="{{ t('header.toggle_theme') }}" title="{{ t('header.toggle_theme') }}">
+            <span data-theme-icon-dark>{{ icon('moon') }}</span>
+            <span data-theme-icon-light hidden>{{ icon('sun') }}</span>
+          </button>
+          <a class="icon-button" href="{{ url_for('settings_page.settings') }}" aria-label="{{ t('nav.settings') }}" title="{{ t('nav.settings') }}">
+            {{ icon('settings') }}
+          </a>
+        </div>
+      </header>
+
+      <main class="content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span>ZBCheck {{ app_version }} · {{ t('footer.readonly') }}</span>
+        <span>{{ t('footer.local_notice') }}</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="js-i18n"
+       hidden
+       data-locale="{{ lang }}"
+       data-loading="{{ t('js.loading') }}"
+       data-error-generic="{{ t('js.error_generic') }}"
+       data-report-generating="{{ t('js.report_generating') }}"
+       data-report-generated="{{ t('js.report_generated') }}"
+       data-report-failed="{{ t('js.report_failed') }}"
+       data-share-preparing="{{ t('js.share_preparing') }}"
+       data-share-failed="{{ t('js.share_failed') }}"
+       data-copied="{{ t('js.copied') }}"
+       data-copy-failed="{{ t('js.copy_failed') }}"
+       data-share-stopped="{{ t('js.share_stopped') }}"
+       data-share-stop-failed="{{ t('js.share_stop_failed') }}"
+       data-confirm-stop-share="{{ t('js.confirm_stop_share') }}"
+       data-confirm-shutdown="{{ t('js.confirm_shutdown') }}"
+       data-no-report="{{ t('js.no_report') }}"
+       data-shutdown="{{ t('js.shutdown') }}"
+       data-shutting-down="{{ t('js.shutting_down') }}"
+       data-not-available="{{ t('common.not_available') }}"
+       data-no-data="{{ t('common.no_data') }}"
+       data-saved="{{ t('js.saved') }}"
+       data-logs-empty="{{ t('js.logs_empty') }}"
+       data-report-ready="{{ t('js.report_ready') }}"
+       data-report-not-ready="{{ t('js.report_not_ready') }}"
+       data-cloudflared-missing="{{ t('share.error.cloudflared_missing') }}"
+       data-status-ok="{{ t('status.ok') }}"
+       data-status-info="{{ t('status.info') }}"
+       data-status-warning="{{ t('status.warning') }}"
+       data-status-error="{{ t('status.error') }}"
+       data-generate-first="{{ t('js.generate_first') }}"
+       data-server-online="{{ t('header.online') }}"
+       data-server-offline="{{ t('header.offline') }}"
+       data-cloudflared-available="{{ t('common.available') }}"
+       data-cloudflared-bundled="{{ t('settings.cloudflared_bundled') }}"
+       data-available="{{ t('common.available') }}"
+       data-unavailable="{{ t('common.unavailable') }}"
+       data-label-checks="{{ t('report.metric.checks') }}"
+       data-label-ok="{{ t('report.metric.ok') }}"
+       data-label-warnings="{{ t('report.metric.warnings') }}"
+       data-label-errors="{{ t('report.metric.errors') }}"
+       data-label-os="{{ t('dashboard.os') }}"
+       data-label-edition="{{ t('report.windows.edition') }}"
+       data-label-version="{{ t('report.windows.version') }}"
+       data-label-build="{{ t('report.windows.build') }}"
+       data-label-architecture="{{ t('report.windows.architecture') }}"
+       data-label-install="{{ t('report.windows.install_date') }}"
+       data-label-processor="{{ t('report.hardware.cpu') }}"
+       data-label-memory="{{ t('report.hardware.memory') }}"
+       data-label-storage="{{ t('report.hardware.capacity') }}"
+       data-label-system="{{ t('report.hardware.system') }}"
+       data-label-activation="{{ t('report.windows.activation') }}"
+       data-label-office="{{ t('report.section.office') }}"
+       data-label-products="{{ t('report.office.products') }}"
+       data-label-license="{{ t('report.office.licensing') }}"
+       data-label-channel="{{ t('report.office.channel') }}"
+       data-label-recommendation="{{ t('report.recommendation') }}"
+       data-label-issues="{{ t('tech.diagnostic_summary') }}"
+       data-label-no-issues="{{ t('report.no_warnings') }}"
+       data-label-windows="{{ t('report.section.windows') }}"
+       data-label-office-section="{{ t('report.section.office') }}"
+       data-label-hardware="{{ t('report.section.hardware') }}"
+       data-label-generated="{{ t('report.generated_at') }}"
+       data-label-report="{{ t('share.report_id') }}"
+       data-label-open-report="{{ t('user.open_report') }}"
+       data-label-report-ready="{{ t('tech.report_ready_note') }}"
+       data-label-not-generated="{{ t('tech.not_generated') }}"
+       data-label-view="{{ t('common.view') }}"
+       data-label-download="{{ t('common.download') }}"
+       data-label-location="{{ t('common.location') }}"
+       data-common-status="{{ t('common.status') }}"
+       data-no-event-errors="{{ t('tech.no_event_errors') }}"
+       data-share-button="{{ t('tech.share_report') }}"
+       data-format-minutes="{{ t('common.minutes') }}"
+       data-format-seconds="{{ t('common.seconds') }}"
+       data-share-expired="{{ t('share.state.expired') }}"
+       data-report-unavailable="{{ t('share.error.report_unavailable') }}"></div>
+
+  {% include "_share_modal.html" %}
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

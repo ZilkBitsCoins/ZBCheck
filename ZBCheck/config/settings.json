@@ -1,0 +1,7 @@
+{
+  "language": "es",
+  "theme": "dark",
+  "share_duration_minutes": 30,
+  "diagnostics_cache_seconds": 90,
+  "show_advanced_details": true
+}

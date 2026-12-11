@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ t('user.title') }} · ZBCheck{% endblock %}
+{% block page_id %}user{% endblock %}
+{% block eyebrow %}{{ t('nav.user') }}{% endblock %}
+{% block page_heading %}{{ t('user.title') }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="hero-kicker">{{ t('user.kicker') }}</span>
+    <h2>{{ t('user.subtitle') }}</h2>
+    <p>{{ t('user.description') }}</p>
+  </div>
+  <div class="intro-badge">{{ icon('shield', 24) }}<span>{{ t('user.read_only_badge') }}</span></div>
+</section>
+
+<div class="callout callout-info callout-spaced">
+  {{ icon('info', 19) }}
+  <div>
+    <strong>{{ t('user.read_only_title') }}</strong>
+    <p>{{ t('user.read_only_text') }}</p>
+  </div>
+</div>
+
+<section class="user-actions" aria-label="{{ t('user.actions_label') }}">
+  <button class="action-card" type="button" data-user-action="info">
+    <span class="action-icon action-icon-blue">{{ icon('monitor', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.info_title') }}</strong><small>{{ t('user.action.info_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </button>
+  <button class="action-card" type="button" data-user-action="windows">
+    <span class="action-icon action-icon-teal">{{ icon('windows', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.windows_title') }}</strong><small>{{ t('user.action.windows_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </button>
+  <button class="action-card" type="button" data-user-action="office">
+    <span class="action-icon action-icon-violet">{{ icon('package', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.office_title') }}</strong><small>{{ t('user.action.office_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </button>
+  <button class="action-card" type="button" data-generate-report>
+    <span class="action-icon action-icon-green">{{ icon('file-text', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.report_title') }}</strong><small>{{ t('user.action.report_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </button>
+  <button class="action-card" type="button" data-open-share>
+    <span class="action-icon action-icon-amber">{{ icon('share', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.share_title') }}</strong><small>{{ t('user.action.share_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </button>
+  <a class="action-card" href="#help">
+    <span class="action-icon action-icon-slate">{{ icon('help', 28) }}</span>
+    <span class="action-copy"><strong>{{ t('user.action.help_title') }}</strong><small>{{ t('user.action.help_text') }}</small></span>
+    <span class="action-arrow">{{ icon('arrow-right', 18) }}</span>
+  </a>
+</section>
+
+<section class="card result-panel" id="user-results" hidden>
+  <div class="card-head">
+    <div class="card-title">{{ icon('activity', 19) }}<h2 id="user-results-title">{{ t('user.results_title') }}</h2></div>
+    <button class="icon-button" type="button" data-collapse-results aria-label="{{ t('common.close') }}">{{ icon('close') }}</button>
+  </div>
+  <div class="card-body" id="user-results-body">
+    <div class="loading-inline"><span class="spinner"></span>{{ t('common.loading') }}</div>
+  </div>
+</section>
+
+<section class="card help-card" id="help">
+  <div class="card-head">
+    <div class="card-title">{{ icon('help', 19) }}<h2>{{ t('user.help_title') }}</h2></div>
+  </div>
+  <div class="card-body">
+    <details class="faq" open>
+      <summary>{{ t('user.faq.q1') }}</summary>
+      <p>{{ t('user.faq.a1') }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ t('user.faq.q2') }}</summary>
+      <p>{{ t('user.faq.a2') }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ t('user.faq.q3') }}</summary>
+      <p>{{ t('user.faq.a3') }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ t('user.faq.q4') }}</summary>
+      <p>{{ t('user.faq.a4') }}</p>
+    </details>
+    <details class="faq">
+      <summary>{{ t('user.faq.q5') }}</summary>
+      <p>{{ t('user.faq.a5') }}</p>
+    </details>
+  </div>
+</section>
+{% endblock %}

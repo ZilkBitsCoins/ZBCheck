@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "_macros.html" import icon %}
+{% block title %}{{ t('settings.title') }} · ZBCheck{% endblock %}
+{% block page_id %}settings{% endblock %}
+{% block eyebrow %}{{ t('nav.system') }}{% endblock %}
+{% block page_heading %}{{ t('settings.title') }}{% endblock %}
+
+{% block content %}
+<section class="page-intro">
+  <div>
+    <span class="hero-kicker">{{ t('settings.kicker') }}</span>
+    <h2>{{ t('settings.subtitle') }}</h2>
+    <p>{{ t('settings.description') }}</p>
+  </div>
+</section>
+
+<div class="settings-grid">
+  <div class="settings-column">
+    <section class="card">
+      <div class="card-head"><div class="card-title">{{ icon('sun', 19) }}<h2>{{ t('settings.appearance') }}</h2></div></div>
+      <div class="card-body">
+        <p class="muted">{{ t('settings.appearance_text') }}</p>
+        <div class="theme-choices">
+          <button class="theme-choice {% if app_theme == 'light' %}selected{% endif %}" type="button" data-theme-choice="light">
+            <span class="theme-preview theme-preview-light"><i></i><i></i><i></i></span>
+            <strong>{{ t('settings.theme_light') }}</strong>
+          </button>
+          <button class="theme-choice {% if app_theme == 'dark' %}selected{% endif %}" type="button" data-theme-choice="dark">
+            <span class="theme-preview theme-preview-dark"><i></i><i></i><i></i></span>
+            <strong>{{ t('settings.theme_dark') }}</strong>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div class="card-title">{{ icon('globe', 19) }}<h2>{{ t('settings.language') }}</h2></div></div>
+      <div class="card-body">
+        <p class="muted">{{ t('settings.language_text') }}</p>
+        <label class="field-label" for="settings-language">{{ t('header.language') }}</label>
+        <select class="input" id="settings-language" data-language-select>
+          {% for language in available_languages %}
+          <option value="{{ language }}" {% if language == lang %}selected{% endif %}>{{ language_names[language] }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div class="card-title">{{ icon('share', 19) }}<h2>{{ t('settings.sharing') }}</h2></div></div>
+      <div class="card-body">
+        <dl class="details-list compact-list">
+          <div><dt>{{ t('settings.share_duration') }}</dt><dd>{{ t('settings.minutes_value', minutes=share_duration_minutes) }}</dd></div>
+          <div><dt>{{ t('settings.share_binding') }}</dt><dd>{{ t('settings.share_binding_value') }}</dd></div>
+          <div><dt>{{ t('settings.share_token') }}</dt><dd>{{ t('settings.share_token_value') }}</dd></div>
+        </dl>
+        <div class="callout callout-warning callout-spaced">{{ icon('timer', 18) }}<div><strong>{{ t('settings.quick_tunnel_title') }}</strong><p>{{ t('settings.quick_tunnel_text') }}</p></div></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="settings-column">
+    <section class="card">
+      <div class="card-head"><div class="card-title">{{ icon('cloud', 19) }}<h2>{{ t('settings.cloudflared') }}</h2></div><span class="badge" id="cloudflared-badge">{{ t('common.checking') }}</span></div>
+      <div class="card-body">
+        <div id="cloudflared-status">
+          <div class="loading-inline"><span class="spinner"></span>{{ t('common.checking') }}</div>
+        </div>
+        <div class="code-hint"><code>core/cloudflare/cloudflared.exe</code></div>
+        <p class="muted small">{{ t('settings.cloudflared_hint') }}</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><div class="card-title">{{ icon('info', 19) }}<h2>{{ t('settings.project') }}</h2></div></div>
+      <div class="card-body">
+        <dl class="details-list compact-list">
+          <div><dt>{{ t('settings.version') }}</dt><dd>ZBCheck {{ app_version }}</dd></div>
+          <div><dt>{{ t('settings.server') }}</dt><dd><span data-server-summary>{{ t('header.server_checking') }}</span></dd></div>
+          <div><dt>{{ t('settings.data_folder') }}</dt><dd class="mono break-all">{{ data_root }}</dd></div>
+          <div><dt>{{ t('settings.report_folder') }}</dt><dd class="mono break-all">{{ reports_root }}</dd></div>
+          <div><dt>{{ t('settings.license') }}</dt><dd>{{ t('settings.license_value') }}</dd></div>
+        </dl>
+        <div class="callout callout-info callout-spaced">{{ icon('shield', 18) }}<div><strong>{{ t('settings.security_title') }}</strong><p>{{ t('settings.security_text') }}</p></div></div>
+      </div>
+    </section>
+
+    <section class="card danger-zone">
+      <div class="card-head"><div class="card-title">{{ icon('power', 19) }}<h2>{{ t('settings.danger_zone') }}</h2></div></div>
+      <div class="card-body">
+        <p class="muted">{{ t('settings.shutdown_text') }}</p>
+        <button class="button button-danger" type="button" data-shutdown-app>{{ icon('power', 17) }} {{ t('settings.shutdown_button') }}</button>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

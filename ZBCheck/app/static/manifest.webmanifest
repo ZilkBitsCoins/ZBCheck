@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "ZBCheck — Diagnóstico de Windows y Office",
+  "short_name": "ZBCheck",
+  "description": "Diagnóstico local de solo lectura para Windows y Office, con informes imprimibles y publicación temporal opcional.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "categories": [
+    "utilities",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Diagnóstico",
+      "short_name": "Diagnóstico",
+      "description": "Abrir el diagnóstico de usuario",
+      "url": "/user"
+    },
+    {
+      "name": "Informe",
+      "short_name": "Informe",
+      "description": "Abrir el modo técnico y generar un informe",
+      "url": "/technician"
+    }
+  ]
+}

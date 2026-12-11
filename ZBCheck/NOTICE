@@ -1,0 +1,41 @@
+ZBCheck NOTICE
+===============
+
+Original ZBCheck code is licensed under the MIT License (see LICENSE).
+
+Third-party components
+----------------------
+
+Flask
+  Copyright Pallets Projects. BSD 3-Clause License.
+  https://flask.palletsprojects.com/
+
+Werkzeug
+  Copyright Pallets Projects. BSD 3-Clause License.
+  https://werkzeug.palletsprojects.com/
+
+Jinja
+  Copyright Pallets Projects. BSD 3-Clause License.
+  https://jinja.palletsprojects.com/
+
+Cloudflare cloudflared (BUNDLED)
+  Version 2026.12.0, Apache License 2.0. The binary is bundled inside the
+  packaged executable for the temporary report-sharing Quick Tunnel, and the
+  licence text is included at core/cloudflare/LICENSE.
+  https://github.com/cloudflare/cloudflared
+  ZBCheck never downloads cloudflared at runtime.
+
+Microsoft Activation Scripts (NOT INCLUDED)
+  ZBCheck does not include the Microsoft Activation Scripts engine and does not
+  provide activation functionality.
+
+Microsoft product names
+  Windows, Microsoft Office, Microsoft Defender and related names are
+  trademarks of Microsoft Corporation. ZBCheck is an independent project and
+  is not affiliated with or endorsed by Microsoft or Cloudflare.
+
+Privacy
+-------
+
+ZBCheck does not include telemetry. Diagnostics run locally and reports remain
+on the device until the user explicitly publishes one for a limited time.
