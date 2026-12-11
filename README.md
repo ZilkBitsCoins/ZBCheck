@@ -438,9 +438,9 @@ Los Quick Tunnels de Cloudflare están pensados para pruebas. El nombre de host
 es temporal y cambia en cada publicación.
 
 Capturas de reporte remoto en dispositivo moviles.
-<img width="765" height="1600" alt="image" src="https://github.com/user-attachments/assets/347f00af-d7a4-4008-b493-6e500dcbd746" />
+<img width="200" height="700" alt="image" src="https://github.com/user-attachments/assets/347f00af-d7a4-4008-b493-6e500dcbd746" />
 
-<img width="768" height="1600" alt="image" src="https://github.com/user-attachments/assets/cf20ff6e-9847-4265-a04e-85f3ceb92d0d" />
+<img width="200" height="700" alt="image" src="https://github.com/user-attachments/assets/cf20ff6e-9847-4265-a04e-85f3ceb92d0d" />
 
 
 
